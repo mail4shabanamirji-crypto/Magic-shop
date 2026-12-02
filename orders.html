@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>My Orders</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<nav>
+
+    <h1>💜 Magic Shop</h1>
+
+    <ul>
+
+    <li>
+        <a href="/">Home</a>
+    </li>
+
+    <li>
+        <a href="/cart">Cart</a>
+    </li>
+
+    {% if session.get('user_id') %}
+
+        <li>
+            <a href="#">
+                Hello,{{ session['username'] }}
+            </a>
+        </li>
+
+        <li>
+            <a href="/orders">
+                Orders
+            </a>
+        </li>
+
+        <li>
+            <a href="/logout">
+                Logout
+            </a>
+        </li>
+
+    {% endif %}
+
+</ul>
+
+</nav>
+
+<!-- ================= ORDERS PAGE ================= -->
+
+<section class="orders-page">
+
+    <div class="orders-container">
+
+        <!-- FLASH MESSAGE -->
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+
+                {% for message in messages %}
+
+                    <div class="flash-msg">
+                        {{ message }}
+                    </div>
+
+                {% endfor %}
+
+            {% endif %}
+        {% endwith %}
+
+        <!-- TITLE -->
+
+        <h1 class="orders-title">
+            💜 My Orders
+        </h1>
+
+        <!-- IF ORDERS EXIST -->
+
+        {% if orders %}
+
+            {% for order in orders %}
+
+            <div class="order-card">
+
+                <!-- TOP -->
+
+                <div class="order-top">
+
+                    <div>
+
+<h3>
+    💜 Order Placed
+</h3>
+                        <p class="order-status">
+                            {{ order.status }}
+                        </p>
+
+                    </div>
+
+                    <div class="order-total">
+                        ₹{{ order.total }}
+                    </div>
+
+                </div>
+
+                <!-- ADDRESS -->
+
+                <div class="order-address">
+
+                    <strong>Shipping Address:</strong>
+
+                    <p>{{ order.address }}</p>
+
+                </div>
+
+                <!-- ORDER ITEMS -->
+
+                <div class="order-items">
+
+                    {% for item in order.order_items %}
+
+                    <div class="order-item">
+
+                        <!-- PRODUCT IMAGE -->
+
+                        <img src="{{ url_for('static', filename=item.image) }}"
+                             alt="{{ item.name }}">
+
+                        <!-- PRODUCT INFO -->
+
+                        <div class="order-info">
+
+                            <h4>{{ item.name }}</h4>
+
+                            <p>
+                                ₹{{ item.price }}
+                                ×
+                                {{ item.quantity }}
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+                <!-- CANCEL BUTTON -->
+
+                <form action="/cancel_order/{{ order.id }}"
+                      method="POST">
+
+                    <button class="cancel-btn">
+
+                        Cancel Order
+
+                    </button>
+
+                </form>
+
+            </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <!-- EMPTY -->
+
+            <div class="empty-orders">
+
+                <h2>
+                    No Orders Yet 💔
+                </h2>
+
+                <p>
+                    Start shopping your favorite K-pop merch!
+                </p>
+
+                <a href="/"
+                   class="shop-btn">
+
+                    Shop Now
+
+                </a>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+</body>
+
+</html>

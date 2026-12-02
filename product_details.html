@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Product Details</title>
+
+<style>
+
+/* ================= RESET ================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Segoe UI',sans-serif;
+    min-height:100vh;
+    color:white;
+
+    background:
+    linear-gradient(
+        rgba(0,0,0,0.55),
+        rgba(0,0,0,0.65)
+    ),
+    url("/static/images/bg.jpg");
+
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
+}
+
+/* ================= NAVBAR ================= */
+
+.navbar{
+    width:100%;
+    padding:18px 50px;
+
+    background:linear-gradient(
+        90deg,
+        #5d00ff,
+        #8f00ff
+    );
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-size:30px;
+    font-weight:700;
+    color:white;
+}
+
+.nav-links{
+    display:flex;
+    gap:35px;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:white;
+    font-size:18px;
+    font-weight:600;
+}
+
+/* ================= PAGE ================= */
+
+.product-page{
+    width:100%;
+    min-height:90vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    padding:40px 20px;
+}
+
+/* ================= PRODUCT CARD ================= */
+
+.product-card{
+
+    width:100%;
+    max-width:700px;
+
+    padding:40px;
+
+    text-align:center;
+
+    background:rgba(0,0,0,0.45);
+
+    backdrop-filter:blur(12px);
+
+    border-radius:25px;
+
+    box-shadow:0 0 30px rgba(0,0,0,0.4);
+}
+
+/* ================= PRODUCT IMAGE ================= */
+
+.product-card img{
+
+    width:230px;
+    height:230px;
+
+    object-fit:cover;
+
+    border-radius:18px;
+
+    margin-bottom:25px;
+}
+
+/* ================= TEXT ================= */
+
+.artist{
+    color:#c26bff;
+    font-size:22px;
+    font-weight:700;
+
+    margin-bottom:10px;
+}
+
+.product-title{
+    font-size:58px;
+    font-weight:800;
+
+    margin-bottom:20px;
+}
+
+.price{
+    color:#00d26a;
+
+    font-size:52px;
+    font-weight:800;
+
+    margin-bottom:25px;
+}
+
+.description{
+    font-size:30px;
+    color:#f1f1f1;
+
+    margin-bottom:40px;
+
+    line-height:1.5;
+}
+
+/* ================= BUTTON ================= */
+
+.btn{
+    display:inline-block;
+
+    width:100%;
+    max-width:500px;
+
+    padding:22px;
+
+    border:none;
+    border-radius:15px;
+
+    background:linear-gradient(
+        90deg,
+        #7a00ff,
+        #b12cff
+    );
+
+    color:white;
+
+    font-size:30px;
+    font-weight:700;
+
+    cursor:pointer;
+
+    transition:0.3s;
+}
+
+.btn:hover{
+    transform:scale(1.03);
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:768px){
+
+    .product-title{
+        font-size:38px;
+    }
+
+    .price{
+        font-size:38px;
+    }
+
+    .description{
+        font-size:22px;
+    }
+
+    .btn{
+        font-size:22px;
+    }
+
+    .product-card img{
+        width:180px;
+        height:180px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<div class="navbar">
+
+    <div class="logo">
+        💜 Magic Shop
+    </div>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/cart">Cart</a>
+        <a href="/login">Login</a>
+        <a href="/register">Register</a>
+    </div>
+
+</div>
+
+<!-- ================= PRODUCT PAGE ================= -->
+
+<div class="product-page">
+
+    <div class="product-card">
+
+        <img src="/static/images/bts.jpg" alt="Product">
+
+        <div class="artist">
+            BTS
+        </div>
+
+        <div class="product-title">
+            TWICE Photocard Set
+        </div>
+
+        <div class="price">
+            ₹498
+        </div>
+
+        <div class="description">
+            Limited Edition TWICE Photocards
+        </div>
+
+        <button class="btn">
+            Add to Cart 🛒
+        </button>
+
+    </div>
+
+</div>
+
+</body>
+</html>

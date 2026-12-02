@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>{{ product['name'] }}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static',
+          filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <nav>
+
+        <h1>💜 Magic Shop</h1>
+
+        <ul>
+
+    <li>
+        <a href="/">Home</a>
+    </li>
+
+    <li>
+        <a href="/cart">
+            Cart
+        </a>
+    </li>
+
+    {% if session.get('user_id') %}
+
+        <li>
+            <a href="#">
+                Hello,{{ session['username'] }}
+            </a>
+        </li>
+
+        <li>
+            <a href="/orders">
+                Orders
+            </a>
+        </li>
+
+        <li>
+            <a href="/logout">
+                Logout
+            </a>
+        </li>
+
+    {% else %}
+
+        <li>
+            <a href="/login">
+                Login
+            </a>
+        </li>
+
+        <li>
+            <a href="/register">
+                Register
+            </a>
+        </li>
+
+    {% endif %}
+
+</ul>
+
+    </nav>
+
+    <!-- ================= PRODUCT PAGE ================= -->
+
+    <div class="product-page">
+
+        <div class="product-detail-card">
+
+            <!-- PRODUCT IMAGE -->
+
+            <img
+            class="product-image"
+
+            src="{{ url_for(
+                'static',
+                filename=product['image']
+            ) }}"
+
+            alt="{{ product['name'] }}">
+
+            <!-- ARTIST -->
+
+            <div class="detail-artist">
+
+                {{ product['artist'] }}
+
+            </div>
+
+            <!-- PRODUCT NAME -->
+
+            <div class="detail-title">
+
+                {{ product['name'] }}
+
+            </div>
+
+            <!-- PRICE -->
+
+            <div class="detail-price">
+
+                ₹{{ product['price'] }}
+
+            </div>
+
+            <!-- DESCRIPTION -->
+
+            <div class="detail-description">
+
+                {{ product['description'] }}
+
+            </div>
+
+            <!-- ADD TO CART -->
+
+            <form
+            action="/add_to_cart/{{ product['id'] }}"
+            method="POST">
+
+                <button
+                type="submit"
+                class="detail-cart-btn">
+
+                    Add to Cart 🛒
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

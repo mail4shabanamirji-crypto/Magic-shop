@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Product</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<nav>
+
+    <h1>Magic Shop</h1>
+
+    <ul>
+
+        <li><a href="/">Home</a></li>
+
+        <li><a href="/cart">
+            Cart 
+        </a></li>
+
+        <li><a href="/orders">Orders</a></li>
+
+        <li><a href="/logout">Logout</a></li>
+
+    </ul>
+
+</nav>
+
+<!-- ================= EDIT SECTION ================= -->
+
+<section class="admin-section">
+
+    <div class="admin-box">
+
+        <h2>✏ Edit Product</h2>
+
+        <form method="POST">
+
+            <input
+                type="text"
+                name="name"
+                value="{{ product['name'] }}"
+                placeholder="Product Name"
+                required
+            >
+
+            <input
+                type="text"
+                name="artist"
+                value="{{ product['artist'] }}"
+                placeholder="Artist"
+                required
+            >
+
+            <input
+                type="text"
+                name="category"
+                value="{{ product['category'] }}"
+                placeholder="Category"
+                required
+            >
+
+            <input
+                type="number"
+                name="price"
+                value="{{ product['price'] }}"
+                placeholder="Price"
+                required
+            >
+
+            <input
+                type="text"
+                name="image"
+                value="{{ product['image'] }}"
+                placeholder="Image Filename"
+                required
+            >
+
+            <textarea
+                name="description"
+                placeholder="Description"
+                required
+            >{{ product['description'] }}</textarea>
+
+            <input
+                type="number"
+                name="stock"
+                value="{{ product['stock'] }}"
+                placeholder="Stock"
+                required
+            >
+
+            <button type="submit">
+                Update Product
+            </button>
+
+        </form>
+
+        <br>
+
+        <a href="/admin/add_product"
+           class="btn"
+           style="width:100%; text-align:center;">
+
+           ← Back To Admin Panel
+
+        </a>
+
+    </div>
+
+</section>
+
+</body>
+
+</html>

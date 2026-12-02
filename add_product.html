@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Admin - Add Product</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<nav>
+
+    <h1>Magic Shop</h1>
+
+    <ul>
+
+        <li>
+            <a href="/">Home</a>
+        </li>
+
+        <li>
+            <a href="/cart">
+                Cart 
+            </a>
+        </li>
+
+        <li>
+            <a href="/orders">Orders</a>
+        </li>
+
+        <li>
+            <a href="/logout">Logout</a>
+        </li>
+
+    </ul>
+
+</nav>
+
+<!-- ================= ADMIN FORM ================= -->
+
+<section class="admin-section">
+
+    <div class="admin-box">
+
+        <h2>➕ Add New Product</h2>
+
+        <!-- FLASH MESSAGES -->
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+
+                {% for message in messages %}
+
+                    <p class="flash-msg">
+                        {{ message }}
+                    </p>
+
+                {% endfor %}
+
+            {% endif %}
+        {% endwith %}
+
+        <!-- FORM -->
+
+        <form method="POST">
+
+    <label>Product Name</label>
+    <input type="text"
+           name="name"
+           required>
+
+    <label>Artist / Brand</label>
+    <input type="text"
+           name="artist"
+           required>
+
+    <label>Category</label>
+    <input type="text"
+           name="category"
+           required>
+
+    <label>Price</label>
+    <input type="number"
+           name="price"
+           required>
+
+    <label>Image Filename</label>
+    <input type="text"
+           name="image"
+           required>
+
+    <label>Description</label>
+    <textarea name="description"
+              required></textarea>
+
+    <label>Stock</label>
+    <input type="number"
+           name="stock"
+           required>
+
+    <button type="submit">
+        Add Product
+    </button>
+
+</form>
+
+    </div>
+
+</section>
+
+<!-- ================= PRODUCT LIST ================= -->
+
+<section class="admin-products">
+
+    <h2>📦 All Products</h2>
+
+    <div class="admin-grid">
+
+        {% for product in products %}
+
+        <div class="product-card">
+
+            <!-- PRODUCT IMAGE -->
+
+            <img src="{{ url_for('static',
+                     filename=product['image']) }}"
+                 alt="{{ product['name'] }}">
+
+            <!-- PRODUCT NAME -->
+
+            <h3>
+                {{ product['name'] }}
+            </h3>
+
+            <!-- ARTIST -->
+
+            <p class="artist-name">
+                {{ product['artist'] }}
+            </p>
+
+            <!-- PRICE -->
+
+            <div class="price">
+                ₹{{ product['price'] }}
+            </div>
+
+            <!-- EDIT BUTTON -->
+
+            <a href="/edit_product/{{ product['id'] }}"
+               class="btn">
+
+               Edit Product
+
+            </a>
+
+            <!-- DELETE BUTTON -->
+
+            <form action="/delete_product/{{ product['id'] }}"
+                  method="POST">
+
+                <button type="submit">
+                    Delete
+                </button>
+
+            </form>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+</body>
+</html>

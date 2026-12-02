@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Checkout</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+<!-- ================= NAVBAR ================= -->
+
+<nav>
+
+    <h1>💜 Magic Shop</h1>
+
+    <ul>
+
+        <li>
+            <a href="/">Home</a>
+        </li>
+
+        <li>
+            <a href="/cart">Cart</a>
+        </li>
+
+        {% if session.get('user_id') %}
+
+            <li>
+                <a href="#">
+                    {{ session['username'] }}
+                </a>
+            </li>
+
+            <li>
+                <a href="/orders">
+                    Orders
+                </a>
+            </li>
+
+            <li>
+                <a href="/logout">
+                    Logout
+                </a>
+            </li>
+
+        {% endif %}
+
+    </ul>
+
+</nav>
+<div class="checkout-page">
+
+    <a href="/cart" class="back-btn">
+        ← Go Back
+    </a>
+
+    <div class="checkout-wrapper">
+
+        <!-- LEFT SIDE -->
+        <div class="checkout-form-box">
+
+            <h2 class="checkout-heading">
+                🛒 Checkout
+            </h2>
+
+            <form action="/place_order" method="POST">
+
+                <label>Full Name</label>
+
+                <input
+                    type="text"
+                    name="fullname"
+                    placeholder="Enter your full name"
+                    required
+                >
+
+                <label>Phone Number</label>
+
+                <input
+                    type="text"
+                    name="phone"
+                    placeholder="+91 98765 43210"
+                    required
+                >
+
+                <label>Shipping Address</label>
+
+                <textarea
+                    name="address"
+                    placeholder="Street, building, apartment..."
+                    required
+                ></textarea>
+
+                <label>City</label>
+
+                <input
+                    type="text"
+                    name="city"
+                    required
+                >
+
+                <label>Pincode</label>
+
+                <input
+                    type="text"
+                    name="pincode"
+                    required
+                >
+
+                <div class="payment-method">
+
+                    <h3>Payment Method</h3>
+
+                    <label class="radio-box">
+
+                        <input
+                            type="radio"
+                            checked
+                        >
+
+                        Cash on Delivery
+
+                    </label>
+
+                </div>
+
+                <button type="submit" class="place-order-btn">
+                    Place Order 📦
+                </button>
+
+            </form>
+
+        </div>
+
+<!-- RIGHT SIDE -->
+<div class="checkout-summary">
+
+    <h2>Order Summary</h2>
+
+    <hr>
+
+    <div class="summary-line">
+        <span>Items Subtotal</span>
+        <span>₹{{ subtotal }}</span>
+    </div>
+
+    <div class="summary-line">
+        <span>Shipping</span>
+        <span>₹{{ delivery }}</span>
+    </div>
+
+    <div class="grand-total">
+        <span>Grand Total:</span>
+        <span>₹{{ total }}</span>
+    </div>
+
+</div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Cart</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static',
+          filename='style.css') }}">
+
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<nav>
+
+    <h1>💜 Magic Shop</h1>
+
+    <ul>
+
+        <li>
+            <a href="/">Home</a>
+        </li>
+
+        <li>
+            <a href="/cart">
+                Cart
+            </a>
+        </li>
+
+        {% if session.get('user_id') %}
+
+            <li>
+                <a href="#">
+                    Hello, {{ session['username'] }}
+                </a>
+            </li>
+
+            <li>
+                <a href="/orders">
+                    Orders
+                </a>
+            </li>
+
+            <li>
+                <a href="/logout">
+                    Logout
+                </a>
+            </li>
+
+        {% else %}
+
+            <li>
+                <a href="/login">
+                    Login
+                </a>
+            </li>
+
+            <li>
+                <a href="/register">
+                    Register
+                </a>
+            </li>
+
+        {% endif %}
+
+    </ul>
+
+</nav>
+
+<!-- ================= CART PAGE ================= -->
+
+<div class="cart-page">
+
+    <!-- FLASH MESSAGE -->
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+
+            {% for message in messages %}
+
+                <div class="flash-msg">
+                    {{ message }}
+                </div>
+
+            {% endfor %}
+
+        {% endif %}
+    {% endwith %}
+
+    <a href="/" class="back-btn">
+        ← Continue Shopping
+    </a>
+
+    {% if cart_items %}
+
+    <div class="cart-wrapper">
+
+        <!-- ================= LEFT SIDE ================= -->
+
+        <div class="cart-left">
+
+            <h2 class="cart-title">
+
+                🛒 Your Cart
+
+            </h2>
+
+            {% for item in cart_items %}
+
+            <div class="cart-item">
+
+                <!-- IMAGE -->
+
+                <img
+                src="{{ url_for(
+                    'static',
+                    filename=item['image']
+                ) }}">
+
+                <!-- INFO -->
+
+                <div class="cart-info">
+
+                    <h3>
+
+                        {{ item['name'] }}
+
+                    </h3>
+
+                    <p>
+
+                        ₹{{ item['price'] }}
+
+                    </p>
+
+                    <!-- QUANTITY -->
+
+                    <div class="qty-box">
+
+                        <a href="/decrease/{{ item['id'] }}">
+                            −
+                        </a>
+
+                        <span>
+                            {{ item['quantity'] }}
+                        </span>
+
+                        <a href="/increase/{{ item['id'] }}">
+                            +
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <!-- REMOVE -->
+
+                <a
+                class="remove-btn"
+                href="/remove/{{ item['id'] }}">
+
+                    ✖
+
+                </a>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        <!-- ================= RIGHT SIDE ================= -->
+
+        <div class="summary-box">
+
+            <h2>
+
+                Order Summary
+
+            </h2>
+
+            <div class="summary-row">
+
+                <span>
+                    Subtotal
+                </span>
+
+                <span>
+                    ₹{{ subtotal }}
+                </span>
+
+            </div>
+
+            <div class="summary-row">
+
+                <span>
+                    Shipping
+                </span>
+
+                <span>
+                    ₹{{ delivery }}
+                </span>
+
+            </div>
+
+            <hr>
+
+            <div class="summary-total">
+
+                <span>Total:</span>
+
+                <span>
+                    ₹{{ total }}
+                </span>
+
+            </div>
+
+            <a
+            href="/checkout"
+            class="checkout-btn">
+
+                Proceed to Checkout →
+
+            </a>
+
+        </div>
+
+    </div>
+
+    {% else %}
+
+    <!-- ================= EMPTY CART ================= -->
+
+    <div class="empty-cart-box">
+
+        <div class="empty-cart-icon">
+            🛒
+        </div>
+
+        <h2>
+            Your Cart is Empty
+        </h2>
+
+        <p>
+            Looks like you haven’t added any K-pop merch yet.
+            Start shopping your favorite albums,
+            lightsticks and photocards 💜
+        </p>
+
+        <a href="/" class="shop-now-btn">
+
+            Start Shopping ✨
+
+        </a>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+
+</html>

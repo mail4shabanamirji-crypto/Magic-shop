@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Magic Shop</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar">
+
+    <div class="logo">
+        Magic Shop
+    </div>
+
+    <ul class="nav-links">
+
+    <li>
+        <a href="/">Home</a>
+    </li>
+
+    <li>
+        <a href="/cart">
+            Cart
+        </a>
+    </li>
+
+    {% if session.get('user_id') %}
+
+        <li>
+            <a href="#">
+                Hello,{{ session['username'] }}
+            </a>
+        </li>
+
+        <li>
+            <a href="/orders">
+                Orders
+            </a>
+        </li>
+
+        <li>
+            <a href="/logout">
+                Logout
+            </a>
+        </li>
+
+    {% else %}
+
+        <li>
+            <a href="/login">
+                Login
+            </a>
+        </li>
+
+        <li>
+            <a href="/register">
+                Register
+            </a>
+        </li>
+
+    {% endif %}
+
+</ul>
+
+</nav>
+
+<!-- ================= HERO ================= -->
+
+<section class="hero">
+
+    <div class="overlay"></div>
+
+    <div class="hero-content">
+
+        <h1>Magic Shop</h1>
+
+        <p>
+            Lightsticks • Photocards • Tumblers •
+            Everything for the ultimate fan
+        </p>
+
+        <a href="#products"
+           class="shop-btn">
+
+            Shop Now
+
+        </a>
+
+        <!-- SEARCH -->
+
+        <form method="GET" action="/">
+
+            <div class="search-box">
+
+                <input type="text"
+                       name="search"
+                       placeholder="Search products...">
+
+                <button type="submit">
+                    🔍
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</section>
+
+<!-- ================= FILTER SECTION ================= -->
+
+<section class="filter-section">
+
+    <!-- CATEGORY -->
+
+    <div class="filter-row">
+
+        <h3 class="filter-title">
+            Category
+        </h3>
+
+        <div class="filter-buttons">
+
+            <a href="/"
+               class="filter-btn">
+               All Products
+            </a>
+
+            <a href="/?artist={{ request.args.get('artist', '') }}&category=lightstick"
+               class="filter-btn">
+               Lightstick
+            </a>
+
+            <a href="/?artist={{ request.args.get('artist', '') }}&category=album"
+               class="filter-btn">
+               Album
+            </a>
+
+            <a href="/?artist={{ request.args.get('artist', '') }}&category=photocard"
+               class="filter-btn">
+               Photocard
+            </a>
+
+            <a href="/?artist={{ request.args.get('artist', '') }}&category=tumbler"
+               class="filter-btn">
+               Tumbler
+            </a>
+
+            <a href="/?artist={{ request.args.get('artist', '') }}&category=accessories"
+               class="filter-btn">
+               Accessories
+            </a>
+
+            <a href="/?artist={{ request.args.get('artist', '') }}&category=clothes"
+               class="filter-btn">
+               Clothes
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- ARTIST -->
+
+    <div class="filter-row">
+
+        <h3 class="filter-title">
+            Artist
+        </h3>
+
+        <div class="filter-buttons">
+
+            <a href="/?artist=bts&category={{ request.args.get('category', '') }}"
+               class="filter-btn">
+               BTS
+            </a>
+
+            <a href="/?artist=blackpink&category={{ request.args.get('category', '') }}"
+               class="filter-btn">
+               BLACKPINK
+            </a>
+
+            <a href="/?artist=twice&category={{ request.args.get('category', '') }}"
+               class="filter-btn">
+               TWICE
+            </a>
+
+            <a href="/?artist=seventeen&category={{ request.args.get('category', '') }}"
+               class="filter-btn">
+               SEVENTEEN
+            </a>
+
+            <a href="/?artist=aespa&category={{ request.args.get('category', '') }}"
+               class="filter-btn">
+               AESPA
+            </a>
+
+            <a href="/?artist=txt&category={{ request.args.get('category', '') }}"
+               class="filter-btn">
+               TXT
+            </a>
+
+            <a href="/?artist=cortis&category={{ request.args.get('category', '') }}"
+               class="filter-btn">
+               CORTIS
+            </a>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= PRODUCTS ================= -->
+
+<section class="products-section" id="products">
+
+    <!-- REFRESH BUTTON -->
+
+    <div class="refresh-box">
+
+        <a href="/" class="refresh-btn">
+            🔄 Refresh Products
+        </a>
+
+    </div>
+
+    <!-- CHECK PRODUCTS -->
+
+    {% if products %}
+
+    <div class="products-grid">
+
+        {% for product in products %}
+
+        <div class="product-card">
+
+            <!-- IMAGE -->
+
+            <a href="/product/{{ product['id'] }}">
+
+                <img
+                    src="{{ url_for('static', filename=product['image']) }}"
+                    alt="{{ product['name'] }}"
+                >
+
+            </a>
+
+            <!-- NAME -->
+
+            <h3>
+                {{ product['name'] }}
+            </h3>
+
+            <!-- ARTIST -->
+
+            <p class="artist-name">
+                {{ product['artist'] }}
+            </p>
+
+            <!-- PRICE -->
+
+            <div class="price">
+                ₹{{ product['price'] }}
+            </div>
+
+            <!-- BUTTON -->
+
+            <form action="/add_to_cart/{{ product['id'] }}"
+                  method="POST">
+
+                <button type="submit">
+                    Add To Cart
+                </button>
+
+            </form>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+
+    <!-- NO PRODUCTS -->
+
+    <div class="no-products">
+
+        <h2>
+            No Products Found 😢
+        </h2>
+
+        <p>
+            Try another category or artist
+        </p>
+
+    </div>
+
+    {% endif %}
+
+</section>
+
+</body>
+
+</html>

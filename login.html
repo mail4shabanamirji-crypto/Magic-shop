@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Login</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<nav>
+
+    <h1>💜 Magic Shop</h1>
+
+    <ul>
+
+        <li><a href="/">Home</a></li>
+
+        <li><a href="/cart">Cart</a></li>
+
+        <li><a href="/login">Login</a></li>
+
+        <li><a href="/register">Register</a></li>
+
+    </ul>
+
+</nav>
+
+<!-- ================= LOGIN PAGE ================= -->
+
+<section class="login-page">
+
+    <div class="login-container">
+
+        <!-- TITLE -->
+
+        <h2 class="login-title">
+            💜 Welcome Back
+        </h2>
+
+        <p class="login-subtitle">
+            Login to your Magic Shop account
+        </p>
+
+        <!-- FLASH MESSAGES -->
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+
+                {% for message in messages %}
+
+                    <p class="flash-msg">
+                        {{ message }}
+                    </p>
+
+                {% endfor %}
+
+            {% endif %}
+        {% endwith %}
+
+        <!-- LOGIN FORM -->
+
+        <form method="POST">
+
+            <input
+                type="email"
+                name="email"
+                placeholder="Enter your email"
+                required
+            >
+
+            <input
+                type="password"
+                name="password"
+                placeholder="Enter your password"
+                required
+            >
+
+            <!-- FORGOT PASSWORD -->
+
+            <div class="forgot-link">
+
+                <a href="/forgot_password">
+                    Forgot Password?
+                </a>
+
+            </div>
+
+            <!-- BUTTON -->
+
+            <button type="submit">
+
+                Login →
+
+            </button>
+
+        </form>
+
+        <!-- REGISTER -->
+
+        <p class="register-link">
+
+            Don't have an account?
+
+            <a href="/register">
+                Register here
+            </a>
+
+        </p>
+
+    </div>
+
+</section>
+
+</body>
+
+</html>
